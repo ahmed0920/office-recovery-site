@@ -35,7 +35,7 @@ python -m http.server 8000
 
 مفيش build step، مفيش npm، ومفيش سيرفر backend.
 
-النسخة المنشورة: https://ahmed0920.github.io/OfficeRecoverySite/ · الريبو: https://github.com/ahmed0920/OfficeRecoverySite
+النسخة المنشورة: https://ahmed0920.github.io/office-recovery-site/ · الريبو: https://github.com/ahmed0920/office-recovery-site
 
 ## الاستخدام
 
