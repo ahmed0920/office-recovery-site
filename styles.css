@@ -1,0 +1,215 @@
+:root{
+  --bg:#06171d; --bg2:#0a242c; --card:#0e2b34; --card2:#12343f;
+  --line:#1d4753; --mint:#4ad7b1; --mint2:#2fb991; --text:#e8f6f3;
+  --muted:#8fb2b7; --danger:#ff6b6b; --warn:#f3c677;
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  background:radial-gradient(1100px 560px at 82% -8%,#11454f 0%,transparent 62%),var(--bg);
+}
+.topbar{
+  max-width:1120px; margin:auto; padding:24px 20px 10px;
+  display:flex; align-items:center; gap:16px;
+}
+.brand{display:flex; align-items:center; gap:14px}
+.logo{
+  width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:27px;
+  background:linear-gradient(145deg,var(--mint),#1b8a75);box-shadow:0 12px 34px rgba(74,215,177,.25)
+}
+h1{font-size:25px;margin:0 0 3px;letter-spacing:-.3px}
+.brand p{margin:0;color:var(--muted);font-size:14px}
+.pill{
+  margin-inline-start:auto;font-size:13px;color:var(--mint);border:1px solid var(--line);
+  border-radius:999px;padding:8px 14px;background:rgba(74,215,177,.07);white-space:nowrap
+}
+.dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-inline-end:7px;
+  animation:dot-pulse 2.4s var(--ease-in-out) infinite
+}
+.wrap{max-width:1120px;margin:auto;padding:14px 20px 60px}
+.notice{
+  display:flex;gap:12px;align-items:flex-start;line-height:1.8;
+  background:rgba(243,198,119,.08);border:1px solid rgba(243,198,119,.3);
+  color:#f6dda9;border-radius:17px;padding:14px 17px;margin-bottom:20px;font-size:14px;
+  animation:rise 220ms var(--ease-out) both
+}
+.notice-icon{font-size:20px}
+.notice strong{color:var(--warn)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.pill{display:none}}
+.card{
+  background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+  border-radius:21px;padding:21px;box-shadow:0 18px 42px rgba(0,0,0,.2);
+  animation:rise 220ms var(--ease-out) both
+}
+.grid .card:nth-child(1){animation-delay:60ms}
+.grid .card:nth-child(2){animation-delay:120ms}
+.card h2{font-size:17px;margin:0 0 17px;display:flex;align-items:center;gap:9px}
+.card h2 span{color:var(--mint);font-size:19px}
+.drop{
+  border:2px dashed var(--line);border-radius:17px;padding:28px 16px;text-align:center;cursor:pointer;
+  background:rgba(255,255,255,.015);display:flex;flex-direction:column;gap:5px;
+  transition:border-color 180ms var(--ease-out), background-color 180ms var(--ease-out)
+}
+.drop:hover,.drop.over,.drop:focus{border-color:var(--mint);background:rgba(74,215,177,.06);outline:none}
+.drop-icon{font-size:34px}
+.drop small{color:var(--muted);font-size:12px}
+.filemeta{
+  margin-top:14px;padding:12px 14px;border-radius:13px;background:var(--card2);
+  display:none;line-height:1.8;font-size:14px
+}
+.filemeta b{color:var(--mint)}
+.label{display:block;font-size:13px;color:var(--muted);margin:17px 0 8px}
+textarea{
+  width:100%;min-height:128px;resize:vertical;background:#082029;color:var(--text);
+  border:1px solid var(--line);border-radius:13px;padding:12px;
+  font-family:Consolas,monospace;font-size:13px;line-height:1.6
+}
+textarea:focus{outline:none;border-color:var(--mint)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:#c8e2de;cursor:pointer}
+.chk input,.own input{accent-color:var(--mint);width:16px;height:16px}
+.own{
+  display:block;margin-top:17px;padding:12px;border-radius:13px;font-size:13px;line-height:1.7;
+  background:rgba(74,215,177,.06);border:1px solid rgba(74,215,177,.22);cursor:pointer
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{
+  border:0;border-radius:13px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:transform 120ms var(--ease-out), border-color 140ms ease,
+             background-color 140ms ease, box-shadow 140ms ease
+}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:linear-gradient(135deg,var(--mint),var(--mint2));color:#04221d;box-shadow:0 9px 24px rgba(74,215,177,.22)}
+@media (hover:hover) and (pointer:fine){
+  .btn.primary:hover:not(:disabled){transform:translateY(-1px)}
+}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover:not(:disabled){border-color:var(--mint)}
+.btn.danger{background:rgba(255,107,107,.12);color:#ffb3b3;border:1px solid rgba(255,107,107,.35)}
+.progress{height:10px;background:#082029;border-radius:999px;overflow:hidden;margin:14px 0 12px;border:1px solid var(--line)}
+.bar{
+  position:relative;overflow:hidden;
+  height:100%;width:100%;transform:scaleX(0);transform-origin:right center;
+  background:linear-gradient(90deg,var(--mint2),var(--mint));
+  transition:transform 260ms var(--ease-out)
+}
+.bar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:translateX(-100%)
+}
+.progress.running .bar::after{animation:sweep 1.4s linear infinite}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat{background:var(--card2);border-radius:13px;padding:10px 6px}
+.stat b{display:block;font-size:18px;color:var(--mint);direction:ltr}
+.stat small{color:var(--muted);font-size:11px}
+.status{margin-top:13px;color:var(--muted);font-size:13px;line-height:1.8;min-height:24px}
+.result{
+  margin-top:16px;border-radius:17px;padding:16px;
+  background:rgba(74,215,177,.08);border:1px solid rgba(74,215,177,.35);
+  animation:result-in 220ms var(--ease-out) both
+}
+.result[hidden]{display:none}
+.result-title{color:var(--mint);font-weight:700;margin-bottom:10px}
+.pw{
+  font-family:Consolas,monospace;font-size:24px;direction:ltr;text-align:left;word-break:break-all;
+  background:#061b21;border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--mint)
+}
+.log{
+  margin-top:14px;max-height:154px;overflow:auto;background:#061b21;border:1px solid var(--line);
+  border-radius:13px;padding:10px;font-family:Consolas,monospace;font-size:11px;color:#80a8ac;
+  direction:ltr;text-align:left;white-space:pre-wrap
+}
+.info{
+  margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:19px;
+  animation:rise 220ms var(--ease-out) 180ms both
+}
+.info h3{margin:0 0 13px;color:var(--mint);font-size:16px}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;font-size:13px;line-height:1.8;color:#c5dedb}
+.info-grid b{color:var(--text)}
+@media(max-width:900px){.info-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.info-grid{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.8;padding:0 20px 30px}
+.toast{
+  position:fixed;bottom:22px;inset-inline-start:22px;background:var(--card2);border:1px solid var(--mint);
+  color:var(--text);padding:12px 16px;border-radius:13px;opacity:0;transform:translateY(10px);
+  transition:opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  pointer-events:none;z-index:9
+}
+.toast.on{opacity:1;transform:none}
+
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes result-in{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes fade-only{from{opacity:0}}
+@keyframes dot-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.78)}}
+@keyframes sweep{to{transform:translateX(100%)}}
+
+@media (prefers-reduced-motion:reduce){
+  .notice,.grid .card,.info,.result{animation-name:fade-only}
+  .grid .card,.info{animation-delay:0ms}
+  .dot,.progress.running .bar::after{animation:none}
+  .bar,.drop,.toast,.btn{transition-property:opacity, background-color, border-color}
+  .btn:active:not(:disabled),.btn.primary:hover:not(:disabled){transform:none}
+}
+
+/* مفتاح اختياري: يشغّل الحركة حتى لو النظام مفعّل "تقليل الحركة" */
+:root.force-motion .notice{animation:rise 220ms var(--ease-out) both}
+:root.force-motion .grid .card{animation:rise 220ms var(--ease-out) both}
+:root.force-motion .grid .card:nth-child(1){animation-delay:60ms}
+:root.force-motion .grid .card:nth-child(2){animation-delay:120ms}
+:root.force-motion .info{animation:rise 220ms var(--ease-out) 180ms both}
+:root.force-motion .result{animation:result-in 220ms var(--ease-out) both}
+:root.force-motion .dot{animation:dot-pulse 2.4s var(--ease-in-out) infinite}
+:root.force-motion .progress.running .bar::after{animation:sweep 1.4s linear infinite}
+:root.force-motion .bar{transition:transform 260ms var(--ease-out)}
+:root.force-motion .drop{transition:border-color 180ms var(--ease-out), background-color 180ms var(--ease-out)}
+:root.force-motion .toast{transition:opacity 200ms var(--ease-out), transform 200ms var(--ease-out)}
+:root.force-motion .btn{
+  transition:transform 120ms var(--ease-out), border-color 140ms ease,
+             background-color 140ms ease, box-shadow 140ms ease
+}
+:root.force-motion .btn:active:not(:disabled){transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  :root.force-motion .btn.primary:hover:not(:disabled){transform:translateY(-1px)}
+}
+.motion{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap;
+  margin-inline-start:10px;font-size:12px;color:var(--mint);
+  border:1px solid var(--line);border-radius:999px;padding:7px 12px;
+  background:rgba(74,215,177,.06);user-select:none
+}
+.motion input{accent-color:var(--mint);width:15px;height:15px}
+
+/* حركة واضحة ومستمرة في أماكن ظاهرة دايمًا */
+.status::before{
+  content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--mint);margin-inline-end:8px;vertical-align:middle
+}
+:root.force-motion .status::before{animation:dot-pulse 2s var(--ease-in-out) infinite}
+:root.force-motion .logo{animation:floaty 3.2s var(--ease-in-out) infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (hover:hover) and (pointer:fine){
+  :root.force-motion .card:hover{
+    transform:translateY(-2px);border-color:#2a5a68;
+    transition:transform 200ms var(--ease-out), border-color 200ms ease
+  }
+  :root.force-motion .drop:hover .drop-icon{
+    transform:scale(1.14) translateY(-2px);transition:transform 200ms var(--ease-out)
+  }
+}
+
+/* Explicit toggle always wins, even when the OS asks for reduced motion. */
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after{
+  animation-duration:.01ms !important;
+  animation-iteration-count:1 !important;
+  transition-duration:.01ms !important;
+  scroll-behavior:auto !important
+}

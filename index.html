@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06171d">
+<meta name="description" content="معمل استعادة الملفات: جرّب كلمات سر ملفات Office وPDF محليًا داخل المتصفح بدون رفع الملفات لأي سيرفر.">
+<title>معمل استعادة الملفات | Office &amp; PDF Recovery Lab</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function(){
+    var root=document.documentElement, on=true;
+    try{ on=localStorage.getItem('office-recovery-motion')!=='off'; }catch(e){}
+    root.dataset.motion=on?'on':'off';
+    root.classList.toggle('force-motion', on);
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🔐</div>
+    <div><h1>معمل استعادة الملفات</h1><p>Word · Excel · PowerPoint · PDF</p></div>
+  </div>
+  <div class="pill"><span class="dot"></span> يعمل داخل المتصفح · بدون رفع</div>
+  <label class="motion" title="تشغيل أو إيقاف الحركة"><input type="checkbox" id="motion" checked> ✨ الحركة</label>
+</header>
+
+<main class="wrap">
+  <section class="notice">
+    <span class="notice-icon">⚠️</span>
+    <div><strong>شرط استخدام واحد:</strong> استخدم الموقع على ملفات تملكها أنت أو عندك إذن كتابة من صاحبها. الملفات تُقرأ محليًا في المتصفح ولا تُرسل إلى أي خادم.</div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2><span>📁</span> الملف المطلوب</h2>
+      <div class="drop" id="drop" tabindex="0" role="button">
+        <span class="drop-icon">⬆️</span>
+        <strong>اسحب الملف هنا أو اضغط للاختيار</strong>
+        <small>.doc / .xls / .ppt / .docx / .xlsx / .pptx / .pdf</small>
+      </div>
+      <input type="file" id="file" accept=".doc,.xls,.ppt,.docx,.xlsx,.pptx,.pdf" hidden>
+      <div class="filemeta" id="meta"></div>
+
+      <label class="label" for="words">كلمات الاختبار (سطر لكل كلمة)</label>
+      <textarea id="words" spellcheck="false" dir="ltr">ahmed
+mohamed
+mahmoud
+ali
+hassan
+omar
+khaled
+karim
+admin
+admin123
+password
+password123
+123456
+qwerty
+Test123
+Sample123
+Password1234_
+Ahmed2020
+ Egypt2020
+Welcome1
+Iloveyou
+letmein
+test
+test123</textarea>
+
+      <div class="opts">
+        <label class="chk"><input type="checkbox" id="r_case" checked> تغييرات الحالة</label>
+        <label class="chk"><input type="checkbox" id="r_suffix" checked> لواحق (123 · @123 · !)</label>
+        <label class="chk"><input type="checkbox" id="r_leet" checked> تحويلات (a→@ · e→3)</label>
+        <label class="chk"><input type="checkbox" id="r_years"> سنين (1990–2026)</label>
+      </div>
+
+      <label class="own"><input type="checkbox" id="confirm"> أؤكد أن الملف بتاعي أو لدي إذن من صاحبه</label>
+
+      <div class="actions">
+        <button class="btn primary" id="start" disabled>ابدأ البحث</button>
+        <button class="btn danger" id="stop" disabled>إيقاف</button>
+        <button class="btn ghost" id="reset">مسح</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span>📊</span> التقدم والنتائج</h2>
+      <div class="progress" id="progress"><div class="bar" id="bar"></div></div>
+      <div class="stats">
+        <div class="stat"><b id="s_tried">0</b><small>محاولة</small></div>
+        <div class="stat"><b id="s_rate">0</b><small>في الثانية</small></div>
+        <div class="stat"><b id="s_time">0s</b><small>الوقت</small></div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite">بانتظار الملف… هيتم تحميل محرك الاستعادة عند أول تشغيل (مرة واحدة فقط).</p>
+
+      <div class="result" id="result" hidden>
+        <div class="result-title">✅ اتلقت كلمة السر</div>
+        <div class="pw" id="pw"></div>
+        <div class="actions">
+          <button class="btn ghost" id="copy">نسخ</button>
+          <button class="btn ghost" id="dl">نزّل نسخة مفتوحة</button>
+          <button class="btn ghost" id="report">تقرير</button>
+        </div>
+      </div>
+
+      <div class="log" id="log">جاهز.
+</div>
+    </section>
+  </div>
+
+  <section class="info">
+    <h3>حدود مهمة بصدق</h3>
+    <div class="info-grid">
+      <div><b>✅ مدعوم</b><br>ملفات Office القديمة والحديثة وملفات PDF المشفّرة.</div>
+      <div><b>⏳ بطيء أحيانًا</b><br>Office 2016+ تشفيره قوي، قد ياخد وقت أطول بكتير.</div>
+      <div><b>🚫 مستحيل عمليًا</b><br>كلمة سر عشوائية طويلة (12+ حرف) ما تنكسرش.</div>
+      <div><b>🔒 خصوصية</b><br>مفيش سيرفر، مفيش رفع، كل الحسابات هنا في المتصفح.</div>
+    </div>
+  </section>
+</main>
+
+<footer>للاستخدام المشروع والتعليمي على ملفاتك أنت فقط · لا يتصل بأي خادم سوى تحميل مكتبات الموقع</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
